@@ -2,26 +2,22 @@
 FROM maven:3.9.9-eclipse-temurin-21-alpine AS builder
 WORKDIR /app
 
-# Copy dependency descriptors first for efficient caching
-COPY pom.xml .
-RUN mvn dependency:go-offline -B
-
-# Copy source and build jar
+COPY pom.xml settings.xml* ./
 COPY src ./src
-RUN mvn clean package -DskipTests
+RUN mvn -s settings.xml clean package -DskipTests 2>/dev/null || mvn clean package -DskipTests
+RUN find /app/target -maxdepth 1 -name "*.jar" ! -name "*.original" -exec cp {} /app/app.jar \;
 
 # Stage 2: Minimal runtime image
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
-# Create non-root user for enterprise container security
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
-USER appuser:appgroup
+COPY --from=builder --chown=appuser:appgroup /app/app.jar /app/app.jar
 
-COPY --from=builder /app/target/pricing-service-*.jar app.jar
+USER appuser:appgroup
 
 EXPOSE 8080
 
 ENV JAVA_OPTS="-XX:+UseZGC -XX:+ZGenerational -XX:MaxRAMPercentage=75.0"
 
-ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -Dserver.port=${PORT:-8080} -jar app.jar"]
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -Dserver.port=${PORT:-8080} -jar /app/app.jar"]
