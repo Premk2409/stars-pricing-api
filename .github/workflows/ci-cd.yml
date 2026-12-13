@@ -70,8 +70,7 @@ jobs:
             --platform managed \
             --allow-unauthenticated \
             --service-account sa-stars-pricing@${GCP_PROJECT_ID}.iam.gserviceaccount.com \
-            --set-env-vars SPRING_PROFILES_ACTIVE=gcp,SPRING_DATASOURCE_URL="jdbc:postgresql:///stars_pricing?cloudSqlInstance=stella-upm-proj:${GCP_REGION}:stars-pricing-postgres&socketFactory=com.google.cloud.sql.postgres.SocketFactory&sslmode=disable",SPRING_DATASOURCE_USERNAME=stars_app_user,INGESTION_SERVICE_URL="http://stars-pricing-ingestion:8081" \
-            --set-secrets SPRING_DATASOURCE_PASSWORD=stars-db-password:latest \
+            --set-env-vars SPRING_PROFILES_ACTIVE=gcp \
             --cpu-boost \
             --timeout 300 \
             --quiet
