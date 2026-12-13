@@ -46,6 +46,10 @@ springdoc:
     operations-sorter: method
     tags-sorter: alpha
 
+pricing:
+  ingestion:
+    service-url: ${INGESTION_SERVICE_URL:http://localhost:8081}
+
 management:
   endpoints:
     web:
