@@ -40,7 +40,7 @@ spring:
 
 pricing:
   ingestion:
-    service-url: ${INGESTION_SERVICE_URL:http://stars-pricing-ingestion:8081}
+    service-url: ${INGESTION_SERVICE_URL:https://stars-pricing-ingestion-912904661812.asia-south1.run.app}
 
 management:
   endpoints:
