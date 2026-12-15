@@ -8,9 +8,9 @@ spring:
       on-profile: gcp
 
   datasource:
-    url: 
-    username: 
-    password: 
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://34.14.155.33:5432/stars_pricing}
+    username: ${SPRING_DATASOURCE_USERNAME:stars_app_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:Prem@123}
     driver-class-name: org.postgresql.Driver
     hikari:
       maximum-pool-size: 10
