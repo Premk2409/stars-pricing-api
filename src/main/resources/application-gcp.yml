@@ -8,9 +8,9 @@ spring:
       on-profile: gcp
 
   datasource:
-    url: jdbc:postgresql:///stars_pricing?cloudSqlInstance=stella-upm-proj:asia-south1:stars-pricing-postgres&socketFactory=com.google.cloud.sql.postgres.SocketFactory&sslmode=disable
-    username: stars_app_user
-    password: Prem@123
+    url: 
+    username: 
+    password: 
     driver-class-name: org.postgresql.Driver
     hikari:
       maximum-pool-size: 10
@@ -18,11 +18,6 @@ spring:
       connection-timeout: 30000
       idle-timeout: 600000
       max-lifetime: 1800000
-      data-source-properties:
-        socketFactory: com.google.cloud.sql.postgres.SocketFactory
-        cloudSqlInstance: stella-upm-proj:asia-south1:stars-pricing-postgres
-        sslmode: disable
-        cloudSqlRefreshStrategy: lazy
 
   jpa:
     hibernate:
