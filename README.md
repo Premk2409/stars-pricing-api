@@ -1,11 +1,11 @@
 # Stars Pricing API (`stars-pricing-api`)
 
-Spring Boot 4 / Java 21 REST API serving operational pricing data for **MCOM** and **BCOM** from PostgreSQL.
+Spring Boot 4.2.0 / Java 25 REST API serving operational pricing data for **MCOM** and **BCOM** from PostgreSQL.
 
 ## Architecture
-- **Framework:** Spring Boot 3.4.3 / Spring Framework 7 / Java 21 LTS
+- **Framework:** Spring Boot 4.2.0 / Spring Framework 7 / Java 25
 - **Database:** PostgreSQL 16 (Cloud SQL) with Flyway migrations
-- **Concurrency:** Java 21 Virtual Threads (`spring.threads.virtual.enabled: true`)
+- **Concurrency:** Java 25 Virtual Threads (`spring.threads.virtual.enabled: true`)
 - **Engine:** 3-Tier Pricing Precedence Engine (`UPC_SPECIFIC > COLORWAY_INHERITED > PRODUCT_INHERITED > BASE_TICKET`)
 
 ## Key Endpoints
