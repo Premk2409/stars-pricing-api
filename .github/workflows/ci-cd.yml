@@ -71,6 +71,7 @@ jobs:
             --allow-unauthenticated \
             --service-account sa-stars-pricing@${GCP_PROJECT_ID}.iam.gserviceaccount.com \
             --set-env-vars SPRING_PROFILES_ACTIVE=gcp \
+            --memory 1.5Gi \
             --cpu-boost \
             --timeout 300 \
             --quiet
